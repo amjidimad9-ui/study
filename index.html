@@ -92,6 +92,7 @@ draw();
  const d=await window.claude?.use?.("db"),u=await window.claude?.use?.("user");
  if(!d||!u)return local();
  base="data/users/"+await u.id();
+ try{state=JSON.parse(localStorage.getItem("study"))||{}}catch(e){}
  const q=await d.collection(base).get();q.docs.forEach(x=>state[x.id]={...x.data()});
  db=d;ready=true;$("save").textContent="Your ticks are saved.";draw();
 }catch(e){local()}})();
